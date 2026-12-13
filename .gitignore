@@ -24,3 +24,5 @@ pwtest.txt
 .env.vercel*
 
 .vercel
+.vercel
+.env*

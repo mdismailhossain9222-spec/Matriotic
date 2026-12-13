@@ -25,6 +25,13 @@ export default function CookieConsent() {
     return () => window.clearTimeout(t);
   }, []);
 
+  // Synchronously store consent before hiding banner
+  function storeConsent() {
+    try {
+      localStorage.setItem("cookie-consent", "accepted");
+    } catch {}
+  }
+
   async function save(prefs: { analytics: boolean; marketing: boolean }) {
     setBusy(true);
     try {
@@ -39,6 +46,8 @@ export default function CookieConsent() {
     } catch {
       document.cookie = `${COOKIE}=local; path=/; max-age=${60 * 60 * 24 * 365}; SameSite=Lax`;
     }
+    // Synchronous localStorage before hiding
+    storeConsent();
     setBusy(false);
     setVisible(false);
   }
@@ -50,7 +59,7 @@ export default function CookieConsent() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 24 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.15, ease: [0.22, 1, 0.36, 1] }}
           role="dialog"
           aria-live="polite"
           aria-label="Cookie preferences"
