@@ -52,13 +52,22 @@ const TEAM = [
     bio: "The engine behind every deal. Lead generation, cold outreach, closing conversations, and the documentation that keeps projects accountable. Runs the studio's social presence with the same discipline he brings to a pipeline. Turns interest into signed work, quietly.",
   },
   {
-    name: "Mubashira Rahman",
+    name: "Nafisa Ananna",
     role: "SALES & BUSINESS DEVELOPMENT MANAGER",
-    image: "/images/Mubasshira.jpg",
-    initials: "MB",
-    alt: "Mubashira Rahman, Sales and Business Development Manager at Matriotic Studios",
-    linkedin: "https://www.linkedin.com/in/mubashira-rahman-8200921ba",
+    image: "/images/Nafisa.jpeg",
+    initials: "NA",
+    alt: "Nafisa Ananna, Sales and Business Development Manager at Matriotic Studios",
+    linkedin: "https://www.linkedin.com/in/nafisa-ananna-ba8b50410?utm_source=share_via&utm_content=profile&utm_medium=member_android",
     bio: "The bridge between the studio and the clients it serves. Maps new markets, shapes proposals, and turns first conversations into long-term partnerships. Reads a room quickly, follows up relentlessly, and keeps the pipeline warm with the same care the studio gives its code.",
+  },
+  {
+    name: "Lydia Prarthona",
+    role: "PROJECT MANAGER",
+    image: "/images/Lydia .jpeg",
+    initials: "LP",
+    alt: "Lydia Prarthona, Project Manager at Matriotic Studios",
+    linkedin: "https://bd.linkedin.com/in/lydia-prarthona-147221456",
+    bio: "Lydia Prarthona orchestrates seamless communication and ensures every project milestone is delivered on time. She bridges the gap between client expectations and our technical team, keeping operations perfectly aligned.",
   },
 ];
 
@@ -155,11 +164,11 @@ export default function AboutPage() {
             className="u-display mt-6 max-w-3xl text-[clamp(2rem,4.6vw,3.5rem)] text-white"
           />
 
-          <div className="mt-20 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8 max-w-6xl mx-auto">
+          <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-6 max-w-[1400px] mx-auto">
             {TEAM.map((member, i) => (
               <Reveal key={member.name} delay={i * 0.08}>
                 <article className="group">
-                  <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-sm border border-white/[0.07] bg-gradient-to-br from-ink via-obsidian to-ink">
+                  <div className="relative w-full aspect-[3/4] overflow-hidden rounded-t-2xl">
                     <div
                       aria-hidden
                       className="absolute inset-0 opacity-0 transition-opacity duration-700 group-hover:opacity-100"
@@ -172,7 +181,7 @@ export default function AboutPage() {
                       <img
                         src={member.image}
                         alt={member.alt}
-                        className="absolute inset-0 w-full h-full object-cover object-top rounded-sm"
+                        className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                         width={800}
                         height={1000}
                         loading="lazy"

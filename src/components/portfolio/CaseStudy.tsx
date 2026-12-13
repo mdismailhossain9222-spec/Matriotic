@@ -120,7 +120,7 @@ export default function CaseStudy(props: Props) {
               className="block group/image relative overflow-hidden"
               aria-label={`Open ${name} live site in new tab`}
             >
-              <div className="group relative aspect-[3/2] overflow-hidden rounded-sm bg-ink">
+              <div className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-ink">
                 <ImgLayer className="absolute inset-0">
                   <Image
                     src={thumbnail}

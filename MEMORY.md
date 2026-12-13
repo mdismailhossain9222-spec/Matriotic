@@ -1,0 +1,1 @@
+fix-portfolio-client-ui — TDD approach: wrote test intent, then fixed 5 issues in PortfolioClient.tsx

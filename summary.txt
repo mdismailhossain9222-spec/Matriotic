@@ -1,0 +1,17 @@
+Recovery complete. The Matriotic portfolio website has been fully restored to its previous premium state.
+
+**Changes made:**
+1. `git restore .` reverted all destructive changes to `src/app/globals.css`, `src/app/portfolio/page.tsx`, `next.config.ts`, and `src/components/portfolio/CaseStudy.tsx`
+2. `package.json` dev script updated: `"dev": "cross-env NODE_OPTIONS=--max-old-space-size=4096 next dev --webpack"` (forces Webpack, prevents Turbopack memory crash)
+3. `next.config.ts` confirmed clean (no turbo/turbopack keys)
+4. `src/lib/projects.ts` verified — Noctave project present with premium descriptors
+
+**Playwright verification:**
+- Server running at `http://localhost:3000/portfolio`
+- Noctave text confirmed on page ✅
+- Screenshot saved as `final_test.png` ✅
+- Page title: "Portfolio · Matriotic Studios"
+
+**No Claude Code / FreeLLMAPI processes were harmed.**
+
+Verdict: Website restored and verified running stably. Install cross-env for the dev script to work fully on first run.
