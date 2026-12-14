@@ -22,33 +22,55 @@ export default function SiteHeader({ signedIn }: { signedIn: boolean }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") setOpen(false);
+    }
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [open]);
+
+  useEffect(() => setOpen(false), [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const y = window.scrollY;
+    const b = document.body;
+    b.style.position = "fixed";
+    b.style.top = `-${y}px`;
+    b.style.left = "0";
+    b.style.right = "0";
+    b.style.width = "100%";
+    b.style.overflow = "hidden";
+    return () => {
+      b.style.position = "";
+      b.style.top = "";
+      b.style.left = "";
+      b.style.right = "";
+      b.style.width = "";
+      b.style.overflow = "";
+      window.scrollTo(0, y);
+    };
+  }, [open]);
+
+  useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => setOpen(false), [pathname]);
-
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") setOpen(false);
+    }
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [open]);
 
   return (
     <>
       <header
-        className={`site-header inset-x-0 top-0 z-[100] w-full transition-colors duration-500 ${
-          isHome ? "fixed" : "sticky"
-        } ${
-          scrolled && !isHome
-            ? "u-glass border-b border-white/[0.07]"
-            : isHome
-              ? "bg-transparent"
-              : "border-b border-transparent"
-        }`}
+        className="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-[#050505] md:bg-[#050505]/70 md:backdrop-blur-xl" style={{ paddingTop: "env(safe-area-inset-top)" }}
       >
         <div className="u-container flex items-center justify-between gap-6 py-5">
           <Link href="/" aria-label="Matriotic Studios — home" className="group">
@@ -87,7 +109,7 @@ export default function SiteHeader({ signedIn }: { signedIn: boolean }) {
 
             <Link
               href={signedIn ? "/portal/dashboard" : "/contact"}
-              className="liquid-glass hidden rounded-full px-5 py-2.5 text-[0.75rem] font-medium uppercase tracking-[0.1em] text-white transition-colors duration-500 hover:bg-white/[0.06] sm:inline-flex"
+              className="liquid-glass rounded-full px-5 py-2.5 text-[0.75rem] font-medium uppercase tracking-[0.1em] text-white transition-colors duration-500 hover:bg-white/[0.06] inline-flex"
             >
               Begin Journey
             </Link>
@@ -108,24 +130,27 @@ export default function SiteHeader({ signedIn }: { signedIn: boolean }) {
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.4 }}
-            className="fixed inset-0 z-[95] bg-[#001f2b]/[0.98] pt-28 lg:hidden"
+            initial={{ y: 20 }}
+            animate={{ y: 0 }}
+            exit={{ y: 20 }}
+            transition={{ duration: 0.15 }}
+            className="fixed inset-0 z-[95] bg-[#050505] pt-28 lg:hidden"
           >
             <nav aria-label="Mobile" className="u-container flex flex-col">
               {[...NAV, { href: "/portal", label: signedIn ? "Dashboard" : "Client Portal" }].map(
                 (item, i) => (
-                  <motion.div
+                  <div
                     key={item.href + item.label}
-                    initial={{ opacity: 0, y: 24 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.06 * i + 0.1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                    style={{
+                      transitionProperty: "opacity, transform",
+                      transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)",
+                      transitionDuration: "0.15s",
+                    }}
                   >
                     <Link
                       href={item.href}
-                      className="flex items-baseline justify-between border-b border-white/[0.07] py-5"
+                      className={`flex items-baseline justify-between border-b border-white/[0.07] py-5 touch-action:manipulation`}
+                      onClick={() => setOpen(false)}
                     >
                       <span className="text-3xl text-white" style={{ fontFamily: "'Instrument Serif', serif" }}>
                         {item.label}
@@ -134,7 +159,7 @@ export default function SiteHeader({ signedIn }: { signedIn: boolean }) {
                         0{i + 1}
                       </span>
                     </Link>
-                  </motion.div>
+                  </div>
                 ),
               )}
               <div className="mt-10">

@@ -1,18 +1,31 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { HeroVideo } from "@/components/home/HeroVideo";
+
 export default function Hero() {
+  const [isDesktop, setIsDesktop] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    setIsDesktop(mq.matches);
+    const handler = () => setIsDesktop(mq.matches);
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
+  }, []);
+
   return (
     <section
-      className="relative flex min-h-svh w-full flex-col overflow-hidden"
+      className="relative flex min-h-[100svh] w-full flex-col overflow-hidden"
       style={{ backgroundColor: "#001f2b" }}
     >
-      {/* ── Fullscreen video backdrop ─────────────────────────── */}
-      <video
-        autoPlay
-        loop
-        muted
-        playsInline
-        className="absolute inset-0 z-0 h-full w-full object-cover"
-        src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260314_131748_f2ca2a28-fed7-44c8-b9a9-bd9acdd5ec31.mp4"
-      />
+      {/* ── Fullscreen video backdrop ── */}
+      {isDesktop ? (
+        <HeroVideo src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260314_131748_f2ca2a28-fed7-44c8-b9a9-bd9acdd5ec31.mp4" poster="/hero-poster.jpg"
+          className="absolute inset-0 z-0 h-full w-full object-cover"
+        />
+      ) : (
+        <img src="/hero-poster.jpg" alt="" className="absolute inset-0 z-0 h-full w-full object-cover" />
+      )}
       {/* subtle navy scrim keeps the white text legible over any frame */}
       <div
         aria-hidden
@@ -26,7 +39,7 @@ export default function Hero() {
       {/* ── Centered hero content ─────────────────────────────── */}
       <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 pt-32 pb-20 text-center">
         <h1
-          className="animate-fade-rise max-w-[16ch] text-[clamp(2.75rem,8vw,7rem)] leading-[1.02] text-white"
+          className="animate-fade-rise max-w-[16ch] text-[clamp(2.5rem,8vw,6rem)] leading-[1.02] text-white"
           style={{ fontFamily: "'Instrument Serif', serif" }}
         >
           Digital experiences with absolute precision.

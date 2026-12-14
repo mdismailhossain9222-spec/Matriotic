@@ -23,6 +23,7 @@ export default function HomePage() {
     <>
       <Hero />
 
+      <div className="hidden md:block">
       <Marquee
         items={[
           "Custom Web Development",
@@ -33,6 +34,7 @@ export default function HomePage() {
           "Brand Experience",
         ]}
       />
+</div>
 
       {/* ── Manifesto ─────────────────────────────────────────── */}
       <section className="relative overflow-hidden py-28 md:py-40">
@@ -94,7 +96,9 @@ export default function HomePage() {
       </section>
 
       {/* ── Scroll spread ─────────────────────────────────────── */}
-      <ScrollTextSpread subtitle="What we stand for" text="PROOF NOT PROMISES" />
+      <div className="hidden md:block">
+        <ScrollTextSpread subtitle="What we stand for" text="PROOF NOT PROMISES" />
+      </div>
 
       {/* ── Services ──────────────────────────────────────────── */}
       <section className="relative overflow-hidden border-t border-white/[0.07] py-28 md:py-40">
@@ -211,7 +215,7 @@ export default function HomePage() {
       <section className="relative overflow-hidden border-t border-white/[0.07] py-28 md:py-40">
         <div
           aria-hidden
-          className="deco-glow pointer-events-none absolute left-1/2 top-1/2 h-[40rem] w-[40rem] max-w-[100vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold/[0.045] blur-[140px]"
+          className="deco-glow pointer-events-none absolute left-1/2 top-1/2 h-[40rem] w-[40rem] max-w-[100vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold/[0.045] blur-md md:blur-xl"
         />
         <div className="u-container relative">
           <Reveal className="text-center">
@@ -252,7 +256,7 @@ export default function HomePage() {
               alt=""
               fill
               loading="lazy"
-              sizes="100vw"
+              sizes="(max-width: 768px) 100vw, 46vw"
               className="object-cover"
             />
           </div>
