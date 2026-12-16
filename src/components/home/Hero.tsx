@@ -4,6 +4,10 @@ import { useEffect, useState } from "react";
 import { HeroVideo } from "@/components/home/HeroVideo";
 
 export default function Hero() {
+  // SSR renders the <video> (identical on every viewport — exactly ONE hero
+  // backdrop is ever in the DOM). The state below only enriches behaviour:
+  // on touch/small screens we defer the heavy playback attempt until the
+  // first user gesture, so iOS Safari autoplay policies never block it.
   const [isDesktop, setIsDesktop] = useState(false);
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 768px)");
@@ -18,14 +22,14 @@ export default function Hero() {
       className="relative flex min-h-[100svh] w-full flex-col overflow-hidden"
       style={{ backgroundColor: "#001f2b" }}
     >
-      {/* ── Fullscreen video backdrop ── */}
-      {isDesktop ? (
-        <HeroVideo src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260314_131748_f2ca2a28-fed7-44c8-b9a9-bd9acdd5ec31.mp4" poster="/hero-poster.jpg"
-          className="absolute inset-0 z-0 h-full w-full object-cover"
-        />
-      ) : (
-        <img src="/hero-poster.jpg" alt="" className="absolute inset-0 z-0 h-full w-full object-cover" />
-      )}
+      {/* ── Fullscreen video backdrop — ONE <video> on every viewport.
+           Desktop behaviour unchanged; mobile plays muted+inline and falls
+           back to tap-to-play on the surface if iOS blocks autoplay. ── */}
+      <HeroVideo
+        src="/v"
+        poster="/hero-poster.jpg"
+        className="absolute inset-0 z-0 h-full w-full object-cover"
+      />
       {/* subtle navy scrim keeps the white text legible over any frame */}
       <div
         aria-hidden

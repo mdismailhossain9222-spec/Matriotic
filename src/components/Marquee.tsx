@@ -23,7 +23,6 @@ export default function Marquee({
     <div className="marquee" aria-hidden>
       <div
         className={`marquee-track${reverse ? " is-reverse" : ""}`}
-        style={{ "--mq-speed": `${speed}s` } as React.CSSProperties}
       >
         <div className="marquee-chunk">{chunk}</div>
         <div className="marquee-chunk">{chunk}</div>

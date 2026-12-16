@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
-import SmoothScroll from "@/components/SmoothScroll";
+import DesktopSmoothScroll from "@/components/DesktopSmoothScroll";
 import Preloader from "@/components/Preloader";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -73,6 +73,37 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
 
   return (
     <html lang="en" suppressHydrationWarning className={`${playfair.variable} ${inter.variable}`}>
+      <head>
+        {/* Mobile hero poster: preload so first paint isn't blocked on the
+            poster fetch. Media-gated — desktop never downloads it early. */}
+        <link
+          rel="preload"
+          as="image"
+          href="/hero-poster.jpg"
+          media="(max-width: 767px)"
+          fetchPriority="high"
+        />
+
+        {/* Preload first 3 marketing project thumbnails above fold */}
+        <link
+          rel="preload"
+          as="image"
+          href="/images/mujeeb.png"
+          fetchPriority="high"
+        />
+        <link
+          rel="preload"
+          as="image"
+          href="/images/germanoil.png"
+          fetchPriority="high"
+        />
+        <link
+          rel="preload"
+          as="image"
+          href="/images/sabr.png"
+          fetchPriority="high"
+        />
+      </head>
       <body className="bg-obsidian text-white antialiased">
         {/* Pre-paint: theme + preloader skip/scroll-lock + DOM-level 4s failsafe (works even if the framework fails) */}
         <script
@@ -90,7 +121,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           />
         </noscript>
         <Preloader />
-        <SmoothScroll />
+        <DesktopSmoothScroll />
         <GrainOverlay />
         <a
           href="#main"

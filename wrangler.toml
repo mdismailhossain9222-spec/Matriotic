@@ -1,0 +1,5 @@
+name = "matriotic"
+compatibility_date = "2024-12-14"
+
+[env.production]
+route = "matriotic.com/*"

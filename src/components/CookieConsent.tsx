@@ -25,14 +25,8 @@ export default function CookieConsent() {
     return () => window.clearTimeout(t);
   }, []);
 
-  // Synchronously store consent before hiding banner
-  function storeConsent() {
-    try {
-      localStorage.setItem("cookie-consent", "accepted");
-    } catch {}
-  }
-
-  async function save(prefs: { analytics: boolean; marketing: boolean }) {
+  // Helper: background fetch/consent without state cascade
+  async function fetchConsent(prefs: { analytics: boolean; marketing: boolean }) {
     setBusy(true);
     try {
       await fetch("/api/consent", {
@@ -44,12 +38,25 @@ export default function CookieConsent() {
         }),
       });
     } catch {
+      // Fallback to cookie if API fails
       document.cookie = `${COOKIE}=local; path=/; max-age=${60 * 60 * 24 * 365}; SameSite=Lax`;
     }
-    // Synchronous localStorage before hiding
-    storeConsent();
-    setBusy(false);
-    setVisible(false);
+    // Verify dismiss after animation completes
+    setTimeout(() => {
+      try {
+        localStorage.setItem("cookie-consent", "accepted");
+      } catch {}
+      setBusy(false); // AnimatePresence handles hide animation
+    }, 180); // Exit anim (120ms) + small buffer
+  }
+
+  // Optimistic: hide banner in same frame, fetch in background
+  async function save(prefs: { analytics: boolean; marketing: boolean }) {
+    setBusy(true);
+    setVisible(false);  // Trigger exit immediately
+
+    // Spread consent work to next animation frame
+    requestAnimationFrame(() => fetchConsent(prefs));
   }
 
   return (

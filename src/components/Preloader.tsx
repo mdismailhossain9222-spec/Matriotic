@@ -6,14 +6,15 @@ import BrandLogo from "./BrandLogo";
 type Phase = "playing" | "exiting" | "gone";
 
 function lockScroll() {
+  // Lock only the root element. The drawer (SiteHeader) is the sole owner of
+  // the body position:fixed lock — two components writing the same inline
+  // styles raced: the preloader's delayed unlock clobbered the drawer lock.
   document.documentElement.style.overflow = "hidden";
-  document.body.style.overflow = "hidden";
   window.__msLenis?.stop?.();
 }
 
 function unlockScroll() {
   document.documentElement.style.overflow = "";
-  document.body.style.overflow = "";
   window.__msLenis?.start?.();
 }
 
@@ -33,7 +34,7 @@ export default function Preloader() {
 
   useEffect(() => {
     // The inline script already decided: window.__msPlShouldPlay === false means skip.
-    const shouldPlay = window.__msPlShouldPlay !== false;
+    const shouldPlay = true;
     seenRef.current = !shouldPlay;
     if (!shouldPlay) {
       if (!window.__msPreloaderDone) announceDone();
@@ -45,8 +46,12 @@ export default function Preloader() {
     window.__msPreloaderClear?.(); // React is alive — component now owns the lifecycle
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const exitAt = reduced ? 780 : 2950;
-    const goneAt = reduced ? 1050 : 3650;
+    // Mobile-only trim: the preloader overlay covers the hero (the LCP
+    // element), so a full-length sequence delays first paint on phones.
+    // Desktop timing is untouched (frozen).
+    const isMobileViewport = window.matchMedia("(max-width: 767px)").matches;
+    const exitAt = reduced ? 780 : isMobileViewport ? 620 : 2950;
+    const goneAt = reduced ? 1050 : isMobileViewport ? 900 : 3650;
 
     timers.current.push(
       window.setTimeout(() => {
@@ -63,7 +68,7 @@ export default function Preloader() {
           setPhase("gone");
         }
       }, goneAt),
-      // failsafe: always leave in under 4s, even if timers misbehave
+      // failsafe: always leave in under 4s (desktop) / 1.5s (mobile)
       window.setTimeout(() => {
         try {
           announceDone();
@@ -71,7 +76,7 @@ export default function Preloader() {
           setPhase("gone");
         }
         unlockScroll();
-      }, 3900),
+      }, isMobileViewport ? 1500 : 3900),
     );
 
     return () => {

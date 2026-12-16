@@ -676,6 +676,20 @@ label {
   }
 }
 
+/* view-transition: disable animations on mobile to prevent stutter */
+@media (max-width: 767px) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+}
+
 /* touch devices: kill transform-heavy hover effects that "stick" after tap */
 @media (hover: none) {
   .group\:hover-zoom .group:hover .zoom-el,

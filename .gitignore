@@ -26,3 +26,6 @@ pwtest.txt
 .vercel
 .vercel
 .env*
+
+.superpowers/
+.gstack/

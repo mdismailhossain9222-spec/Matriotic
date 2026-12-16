@@ -59,14 +59,6 @@ export default function SiteHeader({ signedIn }: { signedIn: boolean }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    function handleKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape") setOpen(false);
-    }
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [open]);
-
   return (
     <>
       <header
@@ -136,7 +128,24 @@ export default function SiteHeader({ signedIn }: { signedIn: boolean }) {
             transition={{ duration: 0.15 }}
             className="fixed inset-0 z-[95] bg-[#050505] pt-28 lg:hidden"
           >
-            <nav aria-label="Mobile" className="u-container flex flex-col">
+            <div className="u-container flex items-center justify-between gap-6">
+              <span
+                className="text-xl tracking-[0.01em] text-white"
+                style={{ fontFamily: "'Instrument Serif', serif" }}
+              >
+                Matriotic<sup className="text-[0.6em]">&reg;</sup>
+              </span>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="Close menu"
+                aria-controls="mobile-nav"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/12 text-white transition-colors hover:border-white/40"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <nav id="mobile-nav" aria-label="Mobile" className="u-container flex flex-col">
               {[...NAV, { href: "/portal", label: signedIn ? "Dashboard" : "Client Portal" }].map(
                 (item, i) => (
                   <div

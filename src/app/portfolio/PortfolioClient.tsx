@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { projects } from "@/lib/projects";
 
@@ -75,11 +76,40 @@ export default function PortfolioClient() {
 
               {/* Image Background */}
               <div className="absolute inset-0 w-full h-full pointer-events-none">
-                <img
-                  src={project.thumbnail || "https://via.placeholder.com/600x800?text=No+Image"}
-                  alt={project.name}
-                  className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-700 ease-out"
-                />
+                {/* First 3 marketing images: priority load, no lazy, with skeleton */}
+                {(project.name === "Mujeeb Tailoring Workshop" ||
+                  project.name === "Germanoil BD" ||
+                  project.name === "Sabr By Simran") ? (
+                  <>
+                    {/* Skeleton */}
+                    <div className="w-full h-full bg-[#050505] animate-pulse" />
+
+                    {/* Actual Image */}
+                    <Image
+                      src={project.thumbnail!}
+                      alt={project.alt}
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                      priority
+                      sizes="(max-width: 1024px) 50vw, (max-width: 768px) 100vw, 33vw"
+                      quality={85}
+                      decoding="async"
+                    />
+                  </>
+                ) : (
+                  <Image
+                    src={project.thumbnail!}
+                    alt={project.alt}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                    loading="lazy"
+                    sizes="(max-width: 1024px) 50vw, (max-width: 768px) 100vw, 33vw"
+                    quality={75}
+                    decoding="async"
+                    placeholder="blur"
+                    blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAAIklEQVQIW2NkQAKrVq36zwjjgzhhYWGMYAEYB8RmROaABADeOQ8CXl/xfgAAAABJRU5ErkJggg=="
+                  />
+                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/90 to-transparent opacity-90" />
               </div>
 
